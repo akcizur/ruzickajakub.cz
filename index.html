@@ -818,9 +818,9 @@
       const grainToggle = $('#grainToggle');
       const pauseToggle = $('#pauseToggle');
       const presets = {
-        quiet: { motion: 28, depth: 36, grain: false },
-        cinema: { motion: 72, depth: 72, grain: true },
-        off: { motion: 0, depth: 0, grain: false }
+        quiet: { motion: 28, depth: 36, grain: false, paused: false },
+        cinema: { motion: 72, depth: 72, grain: true, paused: false },
+        off: { motion: 0, depth: 0, grain: false, paused: true }
       };
 
       function rangeFill(input) {
