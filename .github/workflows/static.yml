@@ -47,7 +47,7 @@ jobs:
           rm -rf dist
           mkdir -p dist
           cp index.html dist/index.html
-          cp CNAME dist/CNAME
+          rm -f dist/CNAME
           if [ -d img ]; then
             cp -R img dist/img
           fi
