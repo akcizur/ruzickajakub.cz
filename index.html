@@ -121,7 +121,7 @@
     .art-stage{position:relative;aspect-ratio:.96;margin:13px 0;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#101213;isolation:isolate;contain:paint}
     .art-stage::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 36%,transparent 68%,rgba(0,0,0,.4))}
     .art-bg{position:absolute;inset:-12%;z-index:0;background:radial-gradient(ellipse at 50% 49%,#353a3c 0%,#1a1e20 29%,#0a0c0d 72%)}
-    .art-grid{position:absolute;inset:0;z-index:1;opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.1) 48px,transparent 49px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.1) 48px,transparent 49px);mask-image:radial-gradient(ellipse,#000,transparent 78%)}
+    .art-grid{position:absolute;inset:0;z-index:1;--alpha-start:.07;--alpha-mid:.25;--alpha-end:.07;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.1) 48px,transparent 49px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.1) 48px,transparent 49px);mask-image:radial-gradient(ellipse,#000,transparent 78%)}
     .art-orbit{position:absolute;left:50%;top:48%;z-index:2;width:76%;aspect-ratio:1;border:1px solid rgba(240,243,243,.2);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg) scaleY(.47)}
     .art-orbit::after{content:"";position:absolute;left:14%;top:14%;width:7px;height:7px;border-radius:50%;background:#e9eae7;box-shadow:0 0 18px rgba(255,255,255,.5)}
     .art-orbit--two{width:92%;transform:translate(-50%,-50%) rotate(54deg) scaleY(.34);border-color:rgba(240,243,243,.12)}
@@ -193,14 +193,14 @@
     .studio{padding:145px 0}
     .studio-stage{position:relative;min-height:500px;margin-top:52px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#101213;isolation:isolate}
     .studio-bg{position:absolute;inset:-10%;background:radial-gradient(ellipse at 72% 35%,rgba(255,255,255,.17),transparent 31%),radial-gradient(ellipse at 32% 65%,rgba(255,255,255,.07),transparent 28%),linear-gradient(140deg,#25292c,#101214 52%,#08090a)}
-    .studio-grid{position:absolute;inset:0;opacity:.22;background:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+    .studio-grid{position:absolute;inset:0;--alpha-start:.04;--alpha-mid:.22;--alpha-end:.04;background:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
     .studio-block{position:absolute;left:12%;top:17%;width:76%;height:66%;border:1px solid rgba(255,255,255,.19);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.005));box-shadow:0 30px 90px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06);transform:perspective(900px) rotateY(-9deg) rotateX(3deg)}
     .studio-card{position:absolute;left:22%;top:26%;width:56%;height:47%;display:flex;flex-direction:column;justify-content:space-between;padding:27px;border:1px solid rgba(255,255,255,.26);background:rgba(11,13,14,.62);backdrop-filter:blur(12px);box-shadow:0 24px 70px rgba(0,0,0,.48)}
     .studio-card-top,.studio-card-bottom{display:flex;justify-content:space-between;gap:20px;color:#8c9395;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.13em}
     .studio-card-title{margin:auto 0;font-size:clamp(36px,6.8vw,88px);line-height:.85;letter-spacing:-.1em;font-weight:800}
     .studio-card-title span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6)}
     .studio-orbit{position:absolute;left:76%;top:24%;width:160px;aspect-ratio:1;border:1px solid rgba(255,255,255,.28);border-radius:50%;box-shadow:0 0 70px rgba(255,255,255,.08);transform:translate(-50%,-50%)}
-    .studio-caption{display:flex;justify-content:space-between;gap:18px;margin-top:13px;color:#777e80;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.12em}
+    .studio-caption{position:absolute;z-index:10;left:18px;right:18px;bottom:15px;display:flex;justify-content:space-between;gap:18px;margin:0;color:#777e80;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.12em}
     .studio-note{max-width:620px;margin:22px 0 0 auto;color:#858c8e;font-size:11px;line-height:1.85;text-align:right}
     .work{padding:130px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.014),transparent 38%)}
     .work-intro{max-width:350px;margin:0 2% 5px 0;color:#92989a;font-size:12px;line-height:1.9}
@@ -459,7 +459,7 @@
           <div class="art-topline"><span>OPTICAL FIELD / A</span><span>FIG. 001</span></div>
           <div class="art-stage" role="img" aria-label="Abstraktní monochromatická kompozice soustředných kruhů, vrstev a centrálního objektu">
             <div class="art-bg motion-layer depth-bg" data-motion-layer data-depth="4"></div>
-            <div class="art-grid motion-layer depth-block" data-motion-layer data-depth="3"></div>
+            <div class="art-grid motion-layer depth-block" data-motion-layer data-depth="3" data-opacity=".25"></div>
             <div class="art-orbit motion-layer depth-card" data-motion-layer data-depth="2"></div>
             <div class="art-orbit art-orbit--two motion-layer depth-card" data-motion-layer data-depth="2"></div>
             <div class="art-orbit art-orbit--three motion-layer depth-card" data-motion-layer data-depth="2"></div>
@@ -565,7 +565,7 @@
 
       <div class="studio-stage" aria-label="Demonstrace čtyř vrstev s rozdílnou paralaxou">
         <div class="studio-bg motion-layer depth-bg" data-motion-layer data-depth="4"></div>
-        <div class="studio-grid motion-layer depth-block" data-motion-layer data-depth="3"></div>
+        <div class="studio-grid motion-layer depth-block" data-motion-layer data-depth="3" data-opacity=".22"></div>
         <div class="studio-block motion-layer depth-block" data-motion-layer data-depth="3"></div>
         <div class="studio-orbit motion-layer depth-card" data-motion-layer data-depth="2"></div>
         <div class="studio-card motion-layer depth-card" data-motion-layer data-depth="2">
@@ -887,12 +887,13 @@
           const progress = clamp((viewport - rect.top) / (viewport + rect.height), 0, 1);
           const wave = Math.sin(progress * Math.PI);
           const depth = Number(el.dataset.depth || 1);
+          const baseOpacity = Number(el.dataset.opacity || 1);
           const amplitude = depth * (settings.motion / 100) * (settings.depth / 100) * 18;
           const direction = 1 - 2 * progress;
           el.style.setProperty('--motion-y', (direction * amplitude * 1.25).toFixed(2) + 'px');
           el.style.setProperty('--motion-x', (direction * amplitude * .18).toFixed(2) + 'px');
           el.style.setProperty('--motion-scale', (1 + wave * depth * .003).toFixed(4));
-          el.style.setProperty('--motion-alpha', (.18 + wave * .82).toFixed(3));
+          el.style.setProperty('--motion-alpha', (baseOpacity * (.18 + wave * .82)).toFixed(3));
         });
       }
 
